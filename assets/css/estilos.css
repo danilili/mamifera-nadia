@@ -264,13 +264,14 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
   .hero .framed{order:-1;max-width:300px}
   .hero h1 br{display:none}
 
-  /* Tarjetas de la propuesta: carrusel horizontal en vez de lista larga.
-     La siguiente tarjeta asoma para que se entienda que se desliza. */
-  .grid.deslizable{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
+  /* Propuesta, Instagram y blog: carrusel horizontal en vez de lista larga.
+     La siguiente tarjeta asoma para que se entienda que se desliza.
+     Doble clase para ganarle al .ig-grid de una columna de 560px. */
+  .grid.deslizable,.ig-grid.deslizable{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
                    gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
                    margin:0 -16px;padding:0 16px 14px;scroll-padding:0 16px;scrollbar-width:none}
-  .grid.deslizable::-webkit-scrollbar{display:none}
-  .grid.deslizable>*{scroll-snap-align:start}
+  .deslizable::-webkit-scrollbar{display:none}
+  .deslizable>*{scroll-snap-align:start}
   .modalidad{grid-template-columns:1fr}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
   .esq{display:none}
