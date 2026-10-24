@@ -55,8 +55,8 @@
         <div class="ph" style="background-image:url(assets/img/fotos/tonico.jpg)" role="img" aria-label="Tónico ginebotánico"></div>
         <img class="fr" src="assets/img/ornamentos/marco-oval.png" alt="">
       </div>
-    <div>
-      <span class="pill">Servicio 01 · 120 minutos</span>
+    <div data-servicio="primera consulta ginebotanica">
+      <span class="pill">Servicio 01 · <span data-dato="duracion">120</span> minutos</span>
       <h2>Primera consulta ginebotánica</h2>
       <p class="lead muted" style="margin-top:16px">En esta primera consulta abriremos tu Rueda de Medicina
       —un mapa de tus cuatro cuerpos: físico, emocional, mental y espiritual— para guiarte a explorar el
@@ -65,7 +65,7 @@
       <div class="grid g2" style="margin-top:28px">
         <div class="card precio">
           <p class="kicker">Presencial</p>
-          <div class="amt">$1,300</div>
+          <div class="amt" data-dato="precio" data-modalidad="in_person">$1,300</div>
           <p class="muted" style="font-size:.9rem">MXN</p>
           <p style="margin-top:14px;font-size:.95rem">En mi consultorio de la colonia Americana. Antes de
           finalizar te formulo tu <b>kit ginebotánico</b>: 3 tónicos herbales y una esencia floral, pilar de
@@ -73,7 +73,7 @@
         </div>
         <div class="card precio">
           <p class="kicker">Virtual</p>
-          <div class="amt">$1,800</div>
+          <div class="amt" data-dato="precio" data-modalidad="virtual">$1,800</div>
           <p class="muted" style="font-size:.9rem">MXN</p>
           <p style="margin-top:14px;font-size:.95rem">Vía Zoom. Incluye tu <b>kit ginebotánico de 5
           formulaciones</b>, con envío dentro de México sin costo adicional. Que lo virtual se disuelva
@@ -96,8 +96,8 @@
 <!-- ---------- SERVICIO 02 ---------- -->
 <section>
   <div class="wrap split der">
-    <div>
-      <span class="pill">Servicio 02 · 180 minutos · $2,300 MXN</span>
+    <div data-servicio="cierre de cadera">
+      <span class="pill">Servicio 02 · <span data-dato="duracion">180</span> minutos · <span data-dato="precio">$2,300</span> MXN</span>
       <h2>Cierre de cadera</h2>
       <p class="lead muted" style="margin-top:16px">Una consulta para mapear el estado de salud de la pelvis
       y realizar un masaje de todo el cuerpo con manos y rebozo.</p>
@@ -143,7 +143,7 @@
     <div class="grid g3">
       <div class="card">
         <h3>Consultas virtuales</h3>
-        <div style="margin-top:14px">
+        <div style="margin-top:14px" data-horarios="virtual">
           <div class="horario"><span>Lunes</span><b>10:00 – 12:00</b></div>
           <div class="horario"><span>Miércoles</span><b>16:00 – 18:00</b></div>
           <div class="horario"><span>Jueves</span><b>10:00 – 12:00</b></div>
@@ -151,7 +151,7 @@
       </div>
       <div class="card">
         <h3>Consultas presenciales</h3>
-        <div style="margin-top:14px">
+        <div style="margin-top:14px" data-horarios="in_person">
           <div class="horario"><span>Viernes</span><b>11:00 – 20:00</b></div>
         </div>
         <p class="muted" style="margin-top:16px;font-size:.95rem">Calle Vidrio #1987,<br>Col. Americana, Guadalajara.</p>

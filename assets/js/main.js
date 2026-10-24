@@ -4,6 +4,7 @@
    ============================================================= */
 
 import { iniciarInstagram } from './instagram.js';
+import { iniciarDatos } from './datos.js';
 
 /* ---------- 1. Menú móvil ---------- */
 function menuMovil() {
@@ -83,4 +84,5 @@ document.addEventListener('DOMContentLoaded', () => {
   anio();
   formularioPasos();
   iniciarInstagram();
+  iniciarDatos();
 });
