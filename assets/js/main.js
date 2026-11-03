@@ -37,10 +37,30 @@ function anio() {
   });
 }
 
+/* ---------- 4a. Envío del formulario ---------- */
+/* Va a n8n, que separa contacto y respuestas clínicas (ver CLAUDE.md).
+   No se guarda nada en el navegador. */
+const URL_FORMULARIO = 'https://reservalia.app.n8n.cloud/webhook/formulario-sitio';
+
+async function enviarFormulario(form) {
+  const campos = new FormData(form);
+  const datos = { slug: 'nadia' };
+  for (const nombre of new Set(campos.keys())) {
+    datos[nombre] = nombre === 'sabores' ? campos.getAll(nombre) : campos.get(nombre);
+  }
+  const respuesta = await fetch(URL_FORMULARIO, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!respuesta.ok) throw new Error('Envío rechazado');
+}
+
 /* ---------- 4. Formulario por pasos ---------- */
 /* El formulario clínico son 27 preguntas. Mostrarlas todas de golpe
    desanima; se reparten en 6 pasos con el avance visible.
-   El envío real todavía no está conectado — ver README. */
+   El envío está en la sección 4a. */
 function formularioPasos() {
   const form = document.querySelector('[data-form-pasos]');
   if (!form) return;
@@ -74,6 +94,36 @@ function formularioPasos() {
     mostrar(i + 1);
   });
   btnAnt.addEventListener('click', () => mostrar(i - 1));
+
+  // Sin preventDefault el navegador manda las respuestas clínicas en la URL.
+  form.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const invalido = form.querySelector(':invalid');
+    if (invalido) {
+      mostrar(pasos.indexOf(invalido.closest('.paso-form')));
+      invalido.reportValidity();
+      return;
+    }
+
+    const estado = form.querySelector('[data-form-estado]');
+    btnEnv.disabled = true;
+    estado.hidden = false;
+    estado.textContent = 'Enviando tus respuestas…';
+
+    try {
+      await enviarFormulario(form);
+      form.hidden = true;
+      const listo = document.querySelector('[data-form-listo]');
+      listo.hidden = false;
+      listo.focus();
+      window.scrollTo({ top: listo.offsetTop - 90, behavior: 'smooth' });
+    } catch {
+      // Las respuestas siguen en la página: se puede reintentar sin volver a escribir.
+      estado.textContent = 'No pudimos guardar tus respuestas. Siguen aquí: intenta de nuevo '
+        + 'en un momento o escríbeme por WhatsApp.';
+      btnEnv.disabled = false;
+    }
+  });
 
   form.querySelector('[data-total-pasos]').textContent = pasos.length;
   mostrar(0);

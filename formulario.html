@@ -30,7 +30,7 @@
       <a href="servicios.html">Servicios</a>
       <a href="blog.html">Blog</a>
       <a href="privacidad.html">Privacidad</a>
-      <a class="btn" href="formulario.html">Agenda tu consulta</a>
+      <a class="btn" href="https://wa.me/523316713442">Agenda tu consulta</a>
     </nav>
   </div>
 </header>
@@ -49,7 +49,7 @@
 
 <section style="padding-top:56px">
   <div class="wrap form-wrap">
-    <form data-form-pasos novalidate>
+    <form data-form-pasos method="post" novalidate>
 
       <div class="barra" aria-hidden="true"></div>
       <p class="muted center" style="font-size:.88rem">
@@ -82,7 +82,7 @@
         <div class="campo">
           <label for="telefono">Teléfono de WhatsApp *</label>
           <input id="telefono" name="telefono" type="tel" required style="max-width:300px">
-          <p class="ayuda">Desde este número te escribiremos para confirmar tu cita.</p>
+          <p class="ayuda">Usa el mismo número con el que agendaste tu cita.</p>
         </div>
         <div class="campo">
           <label>¿Cómo nos vemos?</label>
@@ -269,10 +269,22 @@
       <div class="nav-form">
         <button type="button" class="btn btn-ghost" data-anterior>← Anterior</button>
         <button type="button" class="btn" data-siguiente>Siguiente →</button>
-        <button type="submit" class="btn" data-enviar hidden>Enviar y agendar mi sesión</button>
+        <button type="submit" class="btn" data-enviar hidden>Enviar mis respuestas</button>
       </div>
-      <!-- TODO: conectar el envío. Ver README → "Pendientes". -->
+      <p class="aviso center" data-form-estado role="status" hidden></p>
+
+      <!-- Trampa para bots: una persona nunca ve este campo. -->
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label for="sitio_web">No llenes este campo</label>
+        <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
     </form>
+
+    <div class="center" data-form-listo tabindex="-1" style="outline:none" hidden>
+      <img class="divisor" src="assets/img/logos/flor-rojo.png" alt="">
+      <h2>Tus respuestas llegaron a salvo</h2>
+      <p class="lead muted" style="margin:12px auto 0">Gracias por compartirlas. Nos vemos en tu cita.</p>
+    </div>
   </div>
 </section>
 
