@@ -6,6 +6,7 @@
 import { iniciarInstagram } from './instagram.js';
 import { iniciarDatos } from './datos.js';
 import { iniciarMovimiento } from './movimiento.js';
+import { iniciarBitacora } from './bitacora.js';
 
 /* ---------- 1. Menú móvil ---------- */
 function menuMovil() {
@@ -87,4 +88,5 @@ document.addEventListener('DOMContentLoaded', () => {
   iniciarInstagram();
   iniciarDatos();
   iniciarMovimiento();
+  iniciarBitacora();
 });

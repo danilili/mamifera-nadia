@@ -262,6 +262,53 @@ section{padding:92px 0;position:relative}
 
 .sigue{max-width:860px;margin:0 auto}
 
+/* ---------- 9c. Barra lateral de la entrada ---------- */
+/* La prosa conserva su columna de lectura; a la derecha, pegada al bajar,
+   va una columna angosta con el índice, ligas externas, compartir y agendar.
+   bitacora.js arma el índice y marca la sección activa. */
+.con-lateral{display:grid;grid-template-columns:minmax(0,680px) 250px;justify-content:center;
+             gap:72px;align-items:start}
+.con-lateral .prosa{margin:0}
+.lateral{position:sticky;top:88px;display:flex;flex-direction:column;gap:20px;font-size:.88rem}
+.lateral .kicker{margin-bottom:8px}
+.bloque-lat{border-top:1px solid rgba(139,47,46,.25);padding-top:14px}
+
+.indice ol{list-style:none;counter-reset:sec}
+.indice li{counter-increment:sec}
+.indice a{display:block;padding:3px 0 3px 22px;position:relative;color:#6B5A4E;line-height:1.4;
+          border-left:1px solid rgba(139,47,46,.2);transition:color .3s,border-color .3s,padding-left .3s}
+.indice a::before{content:counter(sec);position:absolute;left:-1px;top:3px;width:22px;text-align:center;
+                  font-family:var(--titulo);font-size:.8rem;color:var(--rojo);opacity:.55;transition:opacity .3s}
+.indice a:hover{color:var(--rojo)}
+.indice a.activo{color:var(--rojo);border-left-color:var(--rojo);padding-left:26px}
+.indice a.activo::before{opacity:1}
+.indice summary{cursor:pointer;list-style:none}
+.indice summary::-webkit-details-marker{display:none}
+
+.enlaces ul{list-style:none}
+.enlaces li{margin-bottom:8px;line-height:1.4}
+.enlaces li span{display:block;font-size:.8rem;color:#9A7F6B}
+.enlaces a{color:var(--rojo);border-bottom:1px solid rgba(139,47,46,.35)}
+.enlaces a:hover{border-color:var(--rojo)}
+
+/* Ligas a otros sitios, dentro de la prosa o en la barra: una flechita las delata */
+a.externo::after{content:"\2197";font-size:.72em;margin-left:.2em;vertical-align:.15em;opacity:.75}
+
+.comparte .botones{display:flex;gap:8px;flex-wrap:wrap}
+.comparte .btn{padding:8px 16px;font-size:.86rem}
+.comparte .btn.listo{background:var(--agua);border-color:var(--agua);color:var(--tinta)}
+
+.cita-lat{background:var(--crema2);border:1px solid rgba(139,47,46,.25);border-radius:var(--radio);
+          padding:18px 16px;text-align:center}
+.cita-lat .mano-sm{line-height:1.3}
+.cita-lat p+p{margin-top:6px}
+.cita-lat .btn{margin-top:10px;width:100%;padding:10px 20px}
+
+/* Progreso de lectura: línea fina encima del menú */
+.progreso{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.progreso span{display:block;height:100%;background:var(--rojo);transform:scaleX(0);
+               transform-origin:left;transition:transform .15s linear}
+
 /* ---------- 10. Instagram ---------- */
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
 .ig-grid>*{min-width:0}
@@ -438,6 +485,15 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
   .voz{padding-left:16px}
   .llevate{padding:30px 20px}
   .receta{padding:24px 20px}
+  /* Entrada en una columna: el índice va antes del texto, plegado; el resto después */
+  .con-lateral{grid-template-columns:1fr;gap:40px}
+  .lateral{display:contents}
+  .indice{order:-1;border:1px solid rgba(139,47,46,.25);border-radius:var(--radio);padding:14px 16px;background:var(--crema2)}
+  .indice summary{margin:0}
+  .indice[open] summary{margin-bottom:10px}
+  .indice summary::after{content:"+";float:right;font-family:var(--titulo);font-size:1.1rem;line-height:1;color:var(--rojo)}
+  .indice[open] summary::after{content:"–"}
+  .bloque-lat{margin-top:0}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
   .esq,.marca-agua{display:none}
   .nav nav a:not(.btn)::after{display:none}

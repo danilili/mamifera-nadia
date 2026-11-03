@@ -15,6 +15,7 @@ const SELECTORES = [
   '.pasos .paso',
   '.llevate',
   '.receta',
+  '.lateral > *',
 ];
 
 function marcar() {
