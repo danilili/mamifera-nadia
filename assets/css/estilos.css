@@ -180,6 +180,63 @@ section{padding:92px 0;position:relative}
 .categorias a{border:1px solid rgba(139,47,46,.35);border-radius:999px;padding:6px 18px;font-size:.9rem}
 .categorias a:hover,.categorias a[aria-current]{background:var(--rojo);color:var(--crema);border-color:var(--rojo)}
 
+/* ---------- 9b. Entrada de la bitácora (bitacora/*.html) ---------- */
+/* Texto largo: columna angosta (~66 caracteres) y títulos internos más chicos
+   que los de sección. Los párrafos en negrita del documento de Nadia se vuelven
+   .destacado; sus preguntas en itálica, .voz. */
+.cab-entrada{padding:64px 0 72px}
+.cab-entrada .split{grid-template-columns:1.25fr .75fr}
+.cab-entrada h1{font-size:clamp(2.1rem,4.2vw,3.3rem);margin:14px 0 18px}
+.cab-entrada .lead{font-style:italic}
+.cab-entrada .kicker a{border-bottom:1px solid currentColor}
+.cab-entrada .framed{max-width:380px;justify-self:center}
+.firma-cab{margin-top:22px;font-size:.88rem;color:var(--tinta);opacity:.75}
+
+.entrada-sec{padding:72px 0 88px}
+.prosa{max-width:680px;margin:0 auto;font-size:1.08rem;line-height:1.8}
+.prosa>*+*{margin-top:1.15em}
+.prosa>:first-child{margin-top:0}
+.prosa h2{font-size:clamp(1.6rem,3vw,2.15rem);margin-top:2.4em;scroll-margin-top:90px}
+.prosa h3{font-size:1.35rem;color:var(--rojo);margin-top:1.9em}
+.prosa h2+*,.prosa h3+*{margin-top:.7em}
+.prosa a{color:var(--rojo);border-bottom:1px solid rgba(139,47,46,.4)}
+.prosa a:hover{border-color:var(--rojo)}
+.prosa strong{font-weight:700;color:var(--rojo-osc)}
+.destacado{font-family:var(--titulo);font-size:1.42rem;line-height:1.45;color:var(--rojo);
+           border-left:2px solid var(--rojo);padding:4px 0 4px 24px;margin:1.8em 0!important}
+.destacado strong{font-weight:400;color:inherit}
+.voz{font-style:italic;color:#4E3F35;padding-left:26px}
+
+.glosario dt{font-family:var(--titulo);font-size:1.25rem;color:var(--rojo);margin-top:1.3em}
+.glosario dd{margin-top:.3em}
+.refs-tit{font-size:1.3rem!important}
+.refs{list-style:none;font-size:.93rem;line-height:1.6}
+.refs li{padding-left:18px;position:relative;margin-bottom:.5em}
+.refs li::before{content:"·";position:absolute;left:4px;color:var(--rojo)}
+.aviso{font-size:.86rem;font-style:italic;line-height:1.6;color:#6B5A4E;
+       border-top:1px solid rgba(139,47,46,.2);padding-top:18px;margin-top:2.2em!important}
+
+.llevate{background:var(--crema2);border:1px solid rgba(139,47,46,.25);border-radius:var(--radio);
+         padding:38px 34px;text-align:center;margin-top:2.6em!important}
+.llevate .divisor{width:150px;margin-bottom:10px}
+.llevate>*+*{margin-top:1em}
+.llevate .pregunta{font-family:var(--titulo);font-size:1.45rem;line-height:1.4;color:var(--rojo)}
+.llevate .pregunta strong{font-weight:400;color:inherit}
+.firma{font-family:var(--mano);font-size:1.7rem;color:var(--rojo)}
+
+.recetas{display:grid;gap:22px;margin-top:1.6em!important}
+.receta{background:var(--crema2);border:1px solid rgba(139,47,46,.2);border-radius:var(--radio);padding:30px 28px}
+.receta h3{margin-top:4px!important;font-size:1.6rem}
+.receta>*+*{margin-top:.8em}
+.receta .etiquetas{font-size:.85rem;letter-spacing:.06em;color:#9A7F6B}
+.receta h4{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:#9A7F6B;margin-top:1.3em}
+.receta .lista{margin-top:.5em}
+.receta .muted{font-size:.95rem}
+.intencion{font-style:italic;border-top:1px dotted rgba(139,47,46,.35);padding-top:14px}
+.intencion .mano-sm{font-style:normal;margin-right:6px}
+
+.sigue{max-width:860px;margin:0 auto}
+
 /* ---------- 10. Instagram ---------- */
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
 .ig-grid>*{min-width:0}
@@ -249,6 +306,7 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
 .wa svg{width:26px;height:26px;fill:currentColor}
 .wa:hover{background:var(--rojo-osc);transform:translateY(-2px)}
 
+
 /* ---------- 15. Responsive ---------- */
 @media(max-width:900px){
   body{font-size:16px}
@@ -273,6 +331,15 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
   .deslizable::-webkit-scrollbar{display:none}
   .deslizable>*{scroll-snap-align:start}
   .modalidad{grid-template-columns:1fr}
+  .cab-entrada{padding:36px 0 48px}
+  .cab-entrada .split{grid-template-columns:1fr}
+  .cab-entrada .framed{order:-1;max-width:260px}
+  .entrada-sec{padding:48px 0 64px}
+  .prosa{font-size:1.02rem}
+  .destacado{font-size:1.25rem;padding-left:18px}
+  .voz{padding-left:16px}
+  .llevate{padding:30px 20px}
+  .receta{padding:24px 20px}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
   .esq{display:none}
 

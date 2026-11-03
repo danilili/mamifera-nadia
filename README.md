@@ -171,8 +171,10 @@ con fecha y hora. Notas importantes:
 ## Pendientes
 
 - [x] **Retrato y fotos de la práctica.** Portada y servicios ya usan fotos de Nadia.
-- [ ] **Fotos del consultorio.** Las tarjetas del blog y la primera consulta de servicios
-      siguen con prototipos del manual (tónico, bolsa, tarjetas).
+- [x] **Fotos del blog y del tónico.** Segunda tanda de fotos de Nadia (nov 2026): portada,
+      propuesta, "para quién", tónico de servicios y las tres entradas del blog.
+- [ ] **Fotos del consultorio.** Siguen pendientes. Las fotos nuevas no traen texto de contexto,
+      así que las tarjetas de la propuesta quedaron sin pie de foto hasta que Nadia los mande.
 - [x] **Publicaciones de Instagram.** Tres reels en `assets/js/instagram.js`.
 - [ ] **Nombre de marca.** El manual dice *mamifera Nadia · Consultora Ginebotánica*; su
       configuración de Emi dice *Consultorio Ginebotánica*; el PDF viejo decía *Acompañamiento
