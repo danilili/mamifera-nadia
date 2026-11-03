@@ -56,9 +56,19 @@ h3{font-size:clamp(1.3rem,2.2vw,1.65rem);color:var(--tinta)}
 .nav .wrap{display:flex;align-items:center;gap:30px;padding-top:14px;padding-bottom:14px}
 .nav .brand img{height:38px;width:auto}
 .nav nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:.95rem}
-.nav nav a{padding-bottom:2px;border-bottom:1px solid transparent}
+.nav nav a{padding-bottom:2px;border-bottom:1px solid transparent;transition:color .3s}
+.nav nav a:not(.btn){position:relative}
+.nav nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--rojo);
+                            transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .nav nav a:not(.btn):hover,
-.nav nav a:not(.btn)[aria-current="page"]{border-color:var(--rojo);color:var(--rojo)}
+.nav nav a:not(.btn)[aria-current="page"]{color:var(--rojo)}
+.nav nav a:not(.btn):hover::after,
+.nav nav a:not(.btn)[aria-current="page"]::after{transform:scaleX(1)}
+/* Al bajar, la barra se despega con una sombra y el logo se encoge un poco */
+.nav{transition:box-shadow .35s}
+.nav.flotando{box-shadow:0 10px 30px -16px rgba(33,25,21,.35)}
+.nav .brand img{transition:height .35s}
+.nav.flotando .brand img{height:32px}
 .nav nav a.btn:hover{border-color:var(--rojo-osc)}
 
 .menu-btn{display:none;margin-left:auto;width:42px;height:42px;position:relative}
@@ -75,8 +85,9 @@ h3{font-size:clamp(1.3rem,2.2vw,1.65rem);color:var(--tinta)}
    formulario por pasos se muestran todos a la vez. */
 [hidden]{display:none!important}
 .btn{display:inline-block;background:var(--rojo);color:var(--crema);padding:12px 26px;
-     border-radius:999px;font-size:.95rem;border:1px solid var(--rojo);transition:.18s;text-align:center}
-.btn:hover{background:var(--rojo-osc);border-color:var(--rojo-osc)}
+     border-radius:999px;font-size:.95rem;border:1px solid var(--rojo);transition:.25s;text-align:center}
+.btn:hover{background:var(--rojo-osc);border-color:var(--rojo-osc);transform:translateY(-1px);
+           box-shadow:0 12px 22px -12px rgba(139,47,46,.55)}
 .btn-ghost{background:transparent;color:var(--rojo)}
 .btn-ghost:hover{background:var(--rojo);color:var(--crema)}
 .btn-claro{background:var(--crema);color:var(--rojo);border-color:var(--crema)}
@@ -144,7 +155,13 @@ section{padding:92px 0;position:relative}
 .hero .split{grid-template-columns:1.08fr .92fr}
 
 .card{background:var(--crema2);border:1px solid rgba(139,47,46,.2);
-      border-radius:var(--radio);padding:32px 28px;position:relative}
+      border-radius:var(--radio);padding:32px 28px;position:relative;
+      transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.card:hover{transform:translateY(-5px);border-color:rgba(139,47,46,.45);
+            box-shadow:0 24px 44px -22px rgba(33,25,21,.35)}
+.card figure{overflow:hidden;border-radius:var(--radio) var(--radio) 0 0}
+.card .foto{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .foto{transform:scale(1.05)}
 .card h3{margin-bottom:10px}
 .card .sello{position:absolute;top:-16px;right:18px;width:42px;opacity:.9}
 .card.precio{text-align:center}
@@ -172,8 +189,16 @@ section{padding:92px 0;position:relative}
 
 /* ---------- 9. Blog ---------- */
 .post{background:var(--crema2);border:1px solid rgba(139,47,46,.2);
-      border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
-.post .img{height:190px;background-size:cover;background-position:center}
+      border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;
+      transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.post:hover{transform:translateY(-4px);border-color:rgba(139,47,46,.45);
+            box-shadow:0 24px 44px -22px rgba(33,25,21,.35)}
+.post>a{display:block;overflow:hidden}
+.post .img{height:190px;background-size:cover;background-position:center;
+           transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.post:hover .img{transform:scale(1.06)}
+.post h3 a{transition:color .3s}
+.post:hover h3 a{color:var(--rojo)}
 .post .cuerpo{padding:26px 24px}
 .post h3{font-size:1.3rem;margin:6px 0 8px}
 .categorias{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
@@ -305,7 +330,80 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
     box-shadow:0 6px 20px rgba(33,25,21,.28);transition:.18s}
 .wa svg{width:26px;height:26px;fill:currentColor}
 .wa:hover{background:var(--rojo-osc);transform:translateY(-2px)}
+.wa::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--rojo);
+            opacity:0;animation:latido 3.6s ease-out 3s infinite}
 
+
+/* ---------- 14b. Movimiento ---------- */
+/* Todo el movimiento de entrada cuelga de html.anim, que pone main.js al arrancar.
+   Sin JS (o con "reducir movimiento") nada se oculta y la página se ve completa.
+   El carácter es lento y orgánico, como tinta que se asienta: nada rebota. */
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes brotar{from{opacity:0;transform:scale(.45) rotate(-28deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes abrir{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.3em}}
+@keyframes escribir{from{opacity:0;clip-path:inset(-10% 100% -10% 0)}to{opacity:1;clip-path:inset(-10% 0 -10% 0)}}
+@keyframes aparecer-marco{from{opacity:0;transform:scale(.9) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes revelar{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes respirar{50%{transform:scale(1.018)}}
+@keyframes flotar{50%{translate:0 -8px}}
+@keyframes gota{0%{transform:translateY(-100%)}55%,100%{transform:translateY(100%)}}
+@keyframes latido{0%{transform:scale(.8);opacity:.75}70%,100%{transform:scale(1.55);opacity:0}}
+@keyframes girar{to{rotate:360deg}}
+
+/* Aparición al hacer scroll: main.js marca .revela y, al entrar en pantalla, .visto.
+   --i es el lugar entre hermanos, para que entren en cascada. */
+.anim .revela{opacity:0}
+.anim .revela.visto{opacity:1;animation:subir 1s cubic-bezier(.2,.7,.2,1) backwards;
+                    animation-delay:calc(var(--i,0)*.12s)}
+.anim .revela.divisor.visto{animation-name:brotar;animation-duration:1.3s}
+.anim .revela.kicker.visto{animation-name:abrir;animation-duration:1.2s}
+
+/* Portada: entra sola al cargar, sin esperar al scroll */
+.anim .hero .split>div:first-child>*{animation:subir 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.anim .hero .split>div:first-child>:nth-child(1){animation-name:abrir;animation-delay:.15s}
+.anim .hero .split>div:first-child>:nth-child(2){animation-delay:.3s}
+.anim .hero .split>div:first-child>:nth-child(3){animation-name:escribir;animation-duration:1.7s;animation-delay:.75s}
+.anim .hero .split>div:first-child>:nth-child(4){animation-delay:.6s}
+.anim .hero .split>div:first-child>:nth-child(5){animation-delay:.75s}
+.anim .hero .split>div:first-child>:nth-child(6){animation-delay:1s}
+.anim .hero .framed{animation:aparecer-marco 1.6s cubic-bezier(.2,.7,.2,1) .2s backwards}
+.anim .hero .framed .ph{animation:revelar 1.4s ease .8s backwards}
+.hero .framed .fr{animation:respirar 11s ease-in-out 2.5s infinite}
+.anim .hero .esq{animation:subir 1.4s ease .9s backwards,flotar 9s ease-in-out 2.3s infinite}
+
+/* Flourishes que flotan apenas; translate no pisa el transform que los voltea */
+.esq{animation:flotar 9s ease-in-out infinite}
+.esq.tr,.esq.bl{animation-delay:-4.5s}
+
+/* Sello de marca como marca de agua en la portada, girando muy despacio */
+.hero{overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.marca-agua{position:absolute;right:-4%;bottom:-22%;width:min(40vw,520px);opacity:.08;pointer-events:none;
+            animation:girar 240s linear infinite}
+
+/* Invitación a bajar: una línea por la que corre una gota */
+.baja{display:inline-flex;align-items:center;gap:16px;margin-top:40px;font-family:var(--mano);
+      font-size:1.2rem;color:var(--rojo-osc);opacity:.85;transition:opacity .3s,gap .3s}
+.baja:hover{opacity:1;gap:22px}
+.baja i{display:block;width:1px;height:48px;background:var(--rojo-osc);position:relative;overflow:hidden}
+.baja i::after{content:"";position:absolute;inset:0;background:var(--agua);animation:gota 2.6s ease-in-out infinite}
+
+/* Botón principal de la portada: más grande, con sombra y un halo que late
+   (en la sombra, para no pelearse con el overflow del brillo); al pasar el
+   cursor, un brillo lo recorre y el halo se detiene. */
+.btn-principal{padding:15px 34px;font-size:1.05rem;position:relative;overflow:hidden;
+               box-shadow:0 16px 30px -14px rgba(139,47,46,.7);animation:halo 3.4s ease-out 2.2s infinite}
+.btn-principal::before{content:"";position:absolute;inset:0;
+                       background:linear-gradient(115deg,transparent 35%,rgba(240,232,210,.3) 50%,transparent 65%);
+                       transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.btn-principal:hover{animation:none}
+.btn-principal:hover::before{transform:translateX(120%)}
+@keyframes halo{0%{box-shadow:0 16px 30px -14px rgba(139,47,46,.7),0 0 0 0 rgba(139,47,46,.55)}
+                70%,100%{box-shadow:0 16px 30px -14px rgba(139,47,46,.7),0 0 0 14px rgba(139,47,46,0)}}
+
+/* Precios: cuando datos.js trae un valor nuevo, parpadea en aqua un instante */
+[data-dato].actualizado{animation:destello 1.4s ease}
+@keyframes destello{20%{color:var(--morado)}}
 
 /* ---------- 15. Responsive ---------- */
 @media(max-width:900px){
@@ -341,7 +439,9 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
   .llevate{padding:30px 20px}
   .receta{padding:24px 20px}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-  .esq{display:none}
+  .esq,.marca-agua{display:none}
+  .nav nav a:not(.btn)::after{display:none}
+  .baja{margin-top:26px}
 
   .menu-btn{display:block}
   .nav nav{position:fixed;inset:68px 0 auto;background:var(--agua-claro);flex-direction:column;
@@ -361,5 +461,6 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+  .anim .revela{opacity:1}
 }
 :focus-visible{outline:2px solid var(--rojo);outline-offset:2px}

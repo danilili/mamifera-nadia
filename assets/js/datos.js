@@ -67,14 +67,22 @@ function pintarServicios(servicios) {
         const precios = variantes.map(v => v.precio).filter(Number.isFinite);
         if (!precios.length) return;
         const moneda = variantes[0].moneda;
-        el.textContent = rango(precios, p => formatoPrecio(p, moneda));
+        escribir(el, rango(precios, p => formatoPrecio(p, moneda)));
       } else if (el.dataset.dato === 'duracion') {
         const minutos = variantes.map(v => v.duracion_min).filter(Number.isFinite);
         if (!minutos.length) return;
-        el.textContent = rango(minutos, String);
+        escribir(el, rango(minutos, String));
       }
     });
   });
+}
+
+/* Solo si el valor cambió respecto al respaldo del HTML, se marca para que
+   la hoja de estilos lo destelle un instante (sección 14b). */
+function escribir(el, texto) {
+  if (el.textContent === texto) return;
+  el.textContent = texto;
+  el.classList.add('actualizado');
 }
 
 /* ---------- Horarios ----------
