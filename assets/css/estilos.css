@@ -217,7 +217,10 @@ section{padding:92px 0;position:relative}
 .cab-entrada .framed{max-width:380px;justify-self:center}
 .firma-cab{margin-top:22px;font-size:.88rem;color:var(--tinta);opacity:.75}
 
-.entrada-sec{padding:72px 0 88px}
+.entrada-sec{padding:72px 0 88px;
+             /* clip (no hidden): las notas del glosario ocultas no deben ensanchar la página,
+                y clip no crea un contenedor de scroll, así que la barra lateral sigue pegada */
+             overflow-x:clip}
 .prosa{max-width:680px;margin:0 auto;font-size:1.08rem;line-height:1.8}
 .prosa>*+*{margin-top:1.15em}
 .prosa>:first-child{margin-top:0}
@@ -308,6 +311,31 @@ a.externo::after{content:"\2197";font-size:.72em;margin-left:.2em;vertical-align
 .progreso{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
 .progreso span{display:block;height:100%;background:var(--rojo);transform:scaleX(0);
                transform-origin:left;transition:transform .15s linear}
+
+/* Glosario en el lugar: bitacora.js marca la primera aparición de cada término
+   del <dl class="glosario"> y muestra su definición al tocarlo o pasar el cursor */
+.glosa-wrap{position:relative;display:inline}
+.glosa{font:inherit;color:inherit;padding:0;border-bottom:1px dotted var(--rojo);cursor:help;
+       transition:color .25s,border-color .25s}
+.glosa:hover,.glosa[aria-expanded="true"]{color:var(--rojo);border-bottom-style:solid}
+.glosa-nota{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,calc(100vw - 32px));
+            background:var(--crema2);border:1px solid rgba(139,47,46,.3);border-radius:var(--radio);
+            padding:14px 16px;font-size:.88rem;line-height:1.55;color:var(--tinta);
+            box-shadow:0 22px 40px -20px rgba(33,25,21,.4);
+            opacity:0;visibility:hidden;transform:translateY(-6px);
+            transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.glosa-nota::before{content:"";position:absolute;left:18px;top:-6px;width:10px;height:10px;
+                    background:var(--crema2);border-left:1px solid rgba(139,47,46,.3);
+                    border-top:1px solid rgba(139,47,46,.3);transform:rotate(45deg)}
+.glosa-nota b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.1rem;color:var(--rojo);margin-bottom:4px}
+.glosa-nota a{display:inline-block;margin-top:8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+              color:var(--rojo);border-bottom:1px solid rgba(139,47,46,.4)}
+.glosa-wrap:hover .glosa-nota,.glosa-wrap:focus-within .glosa-nota,.glosa-wrap.abierta .glosa-nota{
+  opacity:1;visibility:visible;transform:none;transition-delay:0s}
+
+/* Recetas: botón para llevarse la lista de ingredientes */
+.copiar-ing{margin-top:12px;padding:8px 16px;font-size:.86rem}
+.copiar-ing.listo{background:var(--agua);border-color:var(--agua);color:var(--tinta)}
 
 /* ---------- 10. Instagram ---------- */
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
@@ -494,6 +522,7 @@ footer .fin{margin-top:52px;padding-top:22px;border-top:1px solid rgba(215,203,1
   .indice summary::after{content:"+";float:right;font-family:var(--titulo);font-size:1.1rem;line-height:1;color:var(--rojo)}
   .indice[open] summary::after{content:"–"}
   .bloque-lat{margin-top:0}
+  .glosa-wrap:hover:not(.abierta) .glosa-nota{opacity:0;visibility:hidden}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
   .esq,.marca-agua{display:none}
   .nav nav a:not(.btn)::after{display:none}
