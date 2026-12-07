@@ -39,7 +39,8 @@ function anio() {
 
 /* ---------- 4a. Envío del formulario ---------- */
 /* Va a n8n, que separa contacto y respuestas clínicas (ver CLAUDE.md).
-   No se guarda nada en el navegador. */
+   No se guarda nada en el navegador. Un formulario puede llevar su propio
+   webhook en data-envio (el de seguimiento); si no, va al de primera consulta. */
 const URL_FORMULARIO = 'https://reservalia.app.n8n.cloud/webhook/formulario-sitio';
 
 async function enviarFormulario(form) {
@@ -48,7 +49,7 @@ async function enviarFormulario(form) {
   for (const nombre of new Set(campos.keys())) {
     datos[nombre] = nombre === 'sabores' ? campos.getAll(nombre) : campos.get(nombre);
   }
-  const respuesta = await fetch(URL_FORMULARIO, {
+  const respuesta = await fetch(form.dataset.envio || URL_FORMULARIO, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(datos),

@@ -363,6 +363,10 @@ legend{padding:0;display:block}
 .campo{margin:22px 0}
 .campo label{display:block;font-size:.98rem;margin-bottom:8px}
 .campo .ayuda{font-size:.85rem;color:#9A7F6B;margin-top:4px}
+/* Seguimiento: cada pregunta lleva su número y tema encima, y la guía antes del cuadro */
+.campo .tema{display:block;font-family:var(--titulo);font-size:1.3rem;color:var(--rojo);margin-bottom:4px}
+.campo .pregunta{display:block}
+.campo .ayuda + textarea{margin-top:10px}
 .campo input[type=text],.campo input[type=email],.campo input[type=tel],
 .campo input[type=number],.campo select,.campo textarea{
   width:100%;border:1px solid rgba(139,47,46,.3);background:#fff;border-radius:var(--radio);
