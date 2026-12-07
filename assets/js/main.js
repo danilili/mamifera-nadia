@@ -140,3 +140,15 @@ document.addEventListener('DOMContentLoaded', () => {
   iniciarMovimiento();
   iniciarBitacora();
 });
+
+// GA4: registra clics a WhatsApp como evento clic_whatsapp
+// (sin los botones "Compartir por WhatsApp" de la bitácora: no son contactos con Nadia)
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('a[href*="wa.me"]:not([data-wa]), a[href*="api.whatsapp.com"]:not([data-wa]), a[href*="whatsapp.com/send"]:not([data-wa]), a[href^="whatsapp:"]:not([data-wa])');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'clic_whatsapp', {
+    link_url: link.href,
+    link_text: (link.textContent.trim() || link.getAttribute('aria-label') || '').slice(0, 100),
+    ubicacion: link.dataset.ubicacion || link.closest('header, footer, section, [id]')?.id || 'sin_id'
+  });
+});
