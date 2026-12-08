@@ -38,24 +38,29 @@ function anio() {
 }
 
 /* ---------- 4a. Envío del formulario ---------- */
-/* Va a n8n, que separa contacto y respuestas clínicas (ver CLAUDE.md).
-   No se guarda nada en el navegador. Un formulario puede llevar su propio
-   webhook en data-envio (el de seguimiento); si no, va al de primera consulta. */
-const URL_FORMULARIO = 'https://reservalia.app.n8n.cloud/webhook/formulario-sitio';
-
+/* Va directo a un Apps Script en la cuenta de Google de la terapeuta
+   (../apps-script/, fuera del repo para no publicarlo): las respuestas clínicas no pasan por
+   servidores nuestros. La URL va en data-envio del <form>.
+   Se manda como text/plain porque Apps Script no responde a la consulta
+   previa (preflight) que el navegador haría con application/json.
+   No se guarda nada en el navegador. */
 async function enviarFormulario(form) {
+  const destino = form.dataset.envio;
+  if (!destino) throw new Error('Formulario sin destino');
+
   const campos = new FormData(form);
   const datos = { slug: 'nadia' };
   for (const nombre of new Set(campos.keys())) {
     datos[nombre] = nombre === 'sabores' ? campos.getAll(nombre) : campos.get(nombre);
   }
-  const respuesta = await fetch(form.dataset.envio || URL_FORMULARIO, {
+  const respuesta = await fetch(destino, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(datos),
     signal: AbortSignal.timeout(60000),
   });
-  if (!respuesta.ok) throw new Error('Envío rechazado');
+  const resultado = await respuesta.json().catch(() => ({}));
+  if (!respuesta.ok || !resultado.ok) throw new Error('Envío rechazado');
 }
 
 /* ---------- 4. Formulario por pasos ---------- */

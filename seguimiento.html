@@ -56,7 +56,8 @@
 <!-- Cuestionario de seguimiento (texto de Nadia, 7 dic 2026). No está enlazado en el sitio:
      Nadia manda esta liga por WhatsApp a quien ya está en tratamiento.
      Se liga al expediente por el teléfono, igual que el formulario de primera consulta.
-     El envío va a un webhook propio (data-envio), separado del de primera consulta. -->
+     El envío va directo a un Apps Script en la cuenta de Google de Nadia (instrucciones en ../apps-script/LEEME.md, fuera del repo para no publicarlas).
+     Instalado el 7 dic 2026, implementación v1. Si se actualiza el script, usar "Nueva versión" para conservar esta URL. -->
 <section class="agua" style="padding-bottom:56px">
   <img class="esq tl" src="assets/img/ornamentos/esquina.png" alt="">
   <div class="wrap center">
@@ -76,7 +77,7 @@
 
 <section style="padding-top:56px">
   <div class="wrap form-wrap">
-    <form data-form-pasos data-envio="https://reservalia.app.n8n.cloud/webhook/seguimiento-sitio" method="post" novalidate>
+    <form data-form-pasos data-envio="https://script.google.com/macros/s/AKfycbzXQObwkculRS36uS_L54WQZ0GMuSZd6i22gGTAsDS61jqSTzwHx_AJfJIW6fYbcHXO/exec" method="post" novalidate>
       <input type="hidden" name="tipo" value="seguimiento">
 
       <div class="barra" aria-hidden="true"></div>
