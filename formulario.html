@@ -11,15 +11,15 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agenda por WhatsApp · mamifera Nadia</title>
+  <title>Cuerpo de Revelaciones · mamifera Nadia</title>
   <!-- Aviso temporal mientras el formulario está oculto: no debe salir en buscadores. -->
   <meta name="robots" content="noindex">
-  <meta name="description" content="Agenda tu primera consulta con Nadia por WhatsApp.">
+  <meta name="description" content="Formulario de primera consulta. Tus respuestas se tratan con confidencialidad y respeto.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="mamifera Nadia">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Agenda por WhatsApp · mamifera Nadia">
-  <meta property="og:description" content="Agenda tu primera consulta con Nadia por WhatsApp.">
+  <meta property="og:title" content="Cuerpo de Revelaciones · mamifera Nadia">
+  <meta property="og:description" content="Formulario de primera consulta. Tus respuestas se tratan con confidencialidad y respeto.">
   <meta property="og:url" content="https://mamiferanadia.com/formulario.html">
   <meta property="og:image" content="https://mamiferanadia.com/assets/img/og/og-principal.jpg">
   <meta property="og:image:width" content="1200">
@@ -53,18 +53,234 @@
   </div>
 </header>
 
-<!-- El formulario está oculto mientras se conecta el guardado en Drive.
-     Esta dirección sigue viva porque Emi puede mandarla por WhatsApp.
-     El formulario completo está en el commit f0a9554. -->
-<section class="agua">
+<!-- Formulario de primera consulta (27 preguntas; decisión de Nadia: iguales en presencial y virtual).
+     Restaurado el 8 dic 2026 desde c1ab455^. Primero se agenda la cita y luego Emi manda esta liga,
+     por eso se pide el mismo teléfono con el que se agendó: así se liga al expediente.
+     El envío va directo al Apps Script de Nadia, la misma URL que seguimiento.html
+     (instrucciones en ../apps-script/LEEME.md, fuera del repo para no publicarlas). -->
+<section class="agua" style="padding-bottom:56px">
   <img class="esq tl" src="assets/img/ornamentos/esquina.png" alt="">
   <div class="wrap center">
     <img class="divisor" src="assets/img/logos/flor-rojo.png" alt="">
     <p class="kicker">Primera consulta</p>
-    <h1 style="margin:12px 0 10px">Platiquemos por WhatsApp</h1>
-    <p class="lead muted" style="margin:0 auto">Por ahora, la primera consulta se agenda por WhatsApp y no necesitas
-    llenar nada aquí. Escríbeme y te comparto la disponibilidad de mi agenda.</p>
-    <p style="margin-top:30px"><a data-ubicacion="formulario_aviso" class="btn" href="https://wa.me/523316713442">Agendar por WhatsApp</a></p>
+    <h1 style="margin:12px 0 10px">Cuerpo de Revelaciones</h1>
+    <p class="lead muted" style="margin:0 auto">¡Hola! Gracias por la confianza que te ha traído hasta aquí.
+    Las siguientes preguntas nos ayudarán a delinear lo que tu propio organismo desea comunicar.
+    Todas tus respuestas estarán a salvo, tratadas con confidencialidad y respeto.</p>
+  </div>
+</section>
+
+<section style="padding-top:56px">
+  <div class="wrap form-wrap">
+    <form data-form-pasos data-envio="https://script.google.com/macros/s/AKfycbzXQObwkculRS36uS_L54WQZ0GMuSZd6i22gGTAsDS61jqSTzwHx_AJfJIW6fYbcHXO/exec" method="post" novalidate>
+      <input type="hidden" name="tipo" value="primera_consulta">
+
+      <div class="barra" aria-hidden="true"></div>
+      <p class="muted center" style="font-size:.88rem">
+        Paso <span data-paso-actual>1</span> de <span data-total-pasos>6</span></p>
+
+      <!-- ---------- PASO 1 ---------- -->
+      <fieldset class="paso-form activo">
+        <legend class="kicker">Datos de contacto</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">¿Cómo te encuentro?</h2>
+        <div class="campo">
+          <label for="email">Correo electrónico *</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input id="nombre" name="nombre" type="text" required>
+        </div>
+        <div class="campo">
+          <label for="residencia">Lugar de residencia</label>
+          <input id="residencia" name="residencia" type="text">
+        </div>
+        <div class="campo">
+          <label for="edad">Edad</label>
+          <input id="edad" name="edad" type="number" style="max-width:160px">
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono de WhatsApp *</label>
+          <input id="telefono" name="telefono" type="tel" required style="max-width:300px">
+          <p class="ayuda">Usa el mismo número con el que agendaste tu cita.</p>
+        </div>
+        <div class="campo">
+          <label>¿Cómo nos vemos?</label>
+          <div class="modalidad">
+            <label><input type="radio" name="modalidad" value="presencial" required>
+              <span><b>Presencial</b><br><span class="muted" style="font-size:.9rem">Guadalajara · solo viernes</span></span></label>
+            <label><input type="radio" name="modalidad" value="virtual">
+              <span><b>Virtual</b><br><span class="muted" style="font-size:.9rem">Videollamada</span></span></label>
+          </div>
+          <p class="ayuda">Las preguntas son las mismas en ambas modalidades. Esto solo define
+          dónde nos encontramos y el costo.</p>
+        </div>
+      </fieldset>
+
+      <!-- ---------- PASO 2 ---------- -->
+      <fieldset class="paso-form">
+        <legend class="kicker">Tu historia de origen</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">De dónde vienes</h2>
+        <div class="campo">
+          <label for="nacimiento">¿Cuándo y dónde naciste? *</label>
+          <input id="nacimiento" name="nacimiento" type="text" required>
+        </div>
+        <div class="campo">
+          <label for="numero_hija">¿Qué número de hija eres?</label>
+          <input id="numero_hija" name="numero_hija" type="text" style="max-width:200px">
+        </div>
+        <div class="campo">
+          <label for="gestacion">¿Qué información tienes sobre tu gestación y nacimiento? ¿Fuiste amamantada?</label>
+          <textarea id="gestacion" name="gestacion"></textarea>
+        </div>
+        <div class="campo">
+          <label for="sangre">¿Qué tipo de sangre tienes?</label>
+          <input id="sangre" name="sangre" type="text" style="max-width:200px">
+        </div>
+        <div class="campo">
+          <label for="peso_estatura">¿Cuál es tu peso actual y cuál es tu estatura?</label>
+          <input id="peso_estatura" name="peso_estatura" type="text" style="max-width:320px">
+        </div>
+      </fieldset>
+
+      <!-- ---------- PASO 3 ---------- -->
+      <fieldset class="paso-form">
+        <legend class="kicker">Maternidad y cuerpo</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">Lo que has gestado</h2>
+        <div class="campo">
+          <label for="maternidad">¿Experimentas la maternidad a través de hijxs humanxs, mascotas, plantas y/o proyectos?</label>
+          <textarea id="maternidad" name="maternidad"></textarea>
+        </div>
+        <div class="campo">
+          <label for="hijos">En caso de tener hij@s humanos, cuéntame cuántos tienes, cómo nacieron y hace cuánto tiempo</label>
+          <textarea id="hijos" name="hijos"></textarea>
+        </div>
+        <div class="campo">
+          <label for="perdidas">¿Has tenido pérdidas gestacionales o interrupciones voluntarias?</label>
+          <textarea id="perdidas" name="perdidas"></textarea>
+        </div>
+        <div class="campo">
+          <label for="cirugias">¿Cirugías?</label>
+          <textarea id="cirugias" name="cirugias"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ---------- PASO 4 ---------- -->
+      <fieldset class="paso-form">
+        <legend class="kicker">Tu ciclo</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">Ritmos y sangrados</h2>
+        <div class="campo">
+          <label for="menarca">¿A qué edad tuviste tu primer periodo menstrual?</label>
+          <input id="menarca" name="menarca" type="text" style="max-width:200px">
+        </div>
+        <div class="campo">
+          <label for="relacion_periodo">¿Qué relación tienes con tu periodo?</label>
+          <textarea id="relacion_periodo" name="relacion_periodo"></textarea>
+        </div>
+        <div class="campo">
+          <label for="duracion_ciclo">¿Cuánto duran tus ciclos? Es decir, ¿cuántos días pasan de un periodo menstrual a otro?</label>
+          <input id="duracion_ciclo" name="duracion_ciclo" type="text">
+        </div>
+        <div class="campo">
+          <label for="ovulacion">¿Qué relación tienes con tu ovulación?</label>
+          <textarea id="ovulacion" name="ovulacion"></textarea>
+        </div>
+        <div class="campo">
+          <label for="perimenopausia">En caso de que estés transitando la perimenopausia, cuéntame cuándo inició; y si ya dejaste de menstruar, ¿hace cuánto tuviste el último sangrado?</label>
+          <textarea id="perimenopausia" name="perimenopausia"></textarea>
+        </div>
+        <div class="campo">
+          <label for="anticonceptivo">Actualmente, ¿llevas un método anticonceptivo? ¿Cuál y por cuánto tiempo lo has llevado?</label>
+          <textarea id="anticonceptivo" name="anticonceptivo"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ---------- PASO 5 ---------- -->
+      <fieldset class="paso-form">
+        <legend class="kicker">Salud actual</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">Dónde estás hoy</h2>
+        <div class="campo">
+          <label for="tratamiento">Actualmente, ¿estás en algún tipo de tratamiento alópata, homeópata o naturópata? ¿En qué consiste?</label>
+          <textarea id="tratamiento" name="tratamiento"></textarea>
+        </div>
+        <div class="campo">
+          <label for="sueno">¿Cuántas horas duermes diariamente?</label>
+          <input id="sueno" name="sueno" type="text" style="max-width:200px">
+        </div>
+        <div class="campo">
+          <label for="alergias">¿Tienes alergias?</label>
+          <textarea id="alergias" name="alergias"></textarea>
+        </div>
+        <div class="campo">
+          <label for="desequilibrios">Cuéntame sobre los desequilibrios y síntomas que te han acompañado desde los últimos 7 años hasta el momento presente</label>
+          <textarea id="desequilibrios" name="desequilibrios"></textarea>
+        </div>
+        <div class="campo">
+          <label for="motivo">¿Qué te trae al espacio de Acompañamiento Ginebotánico y somático que propongo? *</label>
+          <textarea id="motivo" name="motivo" required></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ---------- PASO 6 ---------- -->
+      <fieldset class="paso-form">
+        <legend class="kicker">Alimentación y vida cotidiana</legend>
+        <h2 style="font-size:2rem;margin:6px 0 4px">Tu día a día</h2>
+        <div class="campo">
+          <label for="alimento_favorito">¿Cuál es tu alimento favorito?</label>
+          <input id="alimento_favorito" name="alimento_favorito" type="text">
+        </div>
+
+        <div class="campo">
+          <label>¿Cuál es tu sabor o sabores favoritos?</label>
+          <div class="opciones">
+            <label><input type="checkbox" name="sabores" value="dulce"> Dulce</label>
+            <label><input type="checkbox" name="sabores" value="salado"> Salado</label>
+            <label><input type="checkbox" name="sabores" value="amargo"> Amargo</label>
+            <label><input type="checkbox" name="sabores" value="acido"> Ácido</label>
+            <label><input type="checkbox" name="sabores" value="picante"> Picante</label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="alimentacion">Describe un día de tu alimentación cotidiana, inicia por el primer alimento o bebida que tomas luego de despertar</label>
+          <textarea id="alimentacion" name="alimentacion"></textarea>
+        </div>
+        <div class="campo">
+          <label for="movimiento">¿Practicas algún tipo de rutina diaria de movimiento?</label>
+          <textarea id="movimiento" name="movimiento"></textarea>
+        </div>
+        <div class="campo">
+          <label for="dia_ideal">Describe un día ideal para ti</label>
+          <textarea id="dia_ideal" name="dia_ideal"></textarea>
+        </div>
+
+        <div class="campo" style="margin-top:32px;padding:22px;border:1px solid rgba(139,47,46,.25);border-radius:3px">
+          <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" name="consentimiento" required style="margin-top:6px">
+            <span>He leído y acepto el <a href="privacidad.html" style="color:var(--rojo);text-decoration:underline">aviso de privacidad</a>
+            y el tratamiento confidencial de mis datos de salud. *</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="nav-form">
+        <button type="button" class="btn btn-ghost" data-anterior>← Anterior</button>
+        <button type="button" class="btn" data-siguiente>Siguiente →</button>
+        <button type="submit" class="btn" data-enviar hidden>Enviar mis respuestas</button>
+      </div>
+      <p class="aviso center" data-form-estado role="status" hidden></p>
+
+      <!-- Trampa para bots: una persona nunca ve este campo. -->
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label for="sitio_web">No llenes este campo</label>
+        <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+    </form>
+
+    <div class="center" data-form-listo tabindex="-1" style="outline:none" hidden>
+      <img class="divisor" src="assets/img/logos/flor-rojo.png" alt="">
+      <h2>Tus respuestas llegaron a salvo</h2>
+      <p class="lead muted" style="margin:12px auto 0">Gracias por compartirlas. Nos vemos en tu cita.</p>
+    </div>
   </div>
 </section>
 
